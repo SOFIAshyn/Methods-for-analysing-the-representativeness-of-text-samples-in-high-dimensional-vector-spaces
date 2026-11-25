@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "method": "descriptive summary over fixed random split seeds",
+  "n_splits": 4,
+  "split_seeds": [
+    43,
+    44,
+    45,
+    46
+  ],
+  "source_files": [
+    "report/augmentation_class_gap_corrected_v3/results.json",
+    "report/augmentation_class_gap_split44_v1/results.json",
+    "report/augmentation_class_gap_split45_v1/results.json",
+    "report/augmentation_class_gap_split46_v1/results.json"
+  ],
+  "caveat": "Between-split SD/range over four fixed seeds is descriptive, not a population confidence interval. Within-run random baselines use 30 Monte Carlo draws.",
+  "meta": {
+    "n_crag": 2706,
+    "n_analysis": 2910,
+    "requested_n_embed": 4000,
+    "control_n": 1000,
+    "candidate_n_after_dedup": 2974,
+    "embedding_model": "text-embedding-3-small",
+    "gap_rule_version": "class_specific"
+  },
+  "budgets": [
+    {
+      "budget": 100,
+      "methods": {
+        "combined_J": {
+          "mmd2_mean_across_splits": 0.04486954918800867,
+          "mmd2_sd_across_splits": 0.0005543822802415025,
+          "mmd2_min": 0.04442255397911987,
+          "mmd2_max": 0.045666549185594985,
+          "coverage_1_2_mean_across_splits": 0.868,
+          "coverage_1_2_sd_across_splits": 0.0052281290471193785,
+          "coverage_1_2_min": 0.864,
+          "coverage_1_2_max": 0.875,
+          "paired_mmd_delta_mean_across_splits": -0.0006257698280874876,
+          "paired_mmd_delta_min": -0.000658030900552209,
+          "paired_mmd_delta_max": -0.0006005126072616939,
+          "paired_coverage_delta_mean_across_splits": 0.04818333333333335,
+          "paired_coverage_delta_min": 0.04330000000000001,
+          "paired_coverage_delta_max": 0.0543
+        },
+        "mmd_only": {
+          "mmd2_mean_across_splits": 0.04393380477638792,
+          "mmd2_sd_across_splits": 0.000561940033221052,
+          "mmd2_min": 0.043493415764035426,
+          "mmd2_max": 0.04474946966725979,
+          "coverage_1_2_mean_across_splits": 0.83375,
+          "coverage_1_2_sd_across_splits": 0.009032349269892827,
+          "coverage_1_2_min": 0.822,
+          "coverage_1_2_max": 0.843,
+          "paired_mmd_delta_mean_across_splits": -0.001561514239708241,
+          "paired_mmd_delta_min": -0.0015871539241738898,
+          "paired_mmd_delta_max": -0.0015293899504949082,
+          "paired_coverage_delta_mean_across_splits": 0.013933333333333318,
+          "paired_coverage_delta_min": 0.007299999999999955,
+          "paired_coverage_delta_max": 0.022299999999999997
+        },
+        "coverage_only": {
+          "mmd2_mean_across_splits": 0.044898780651540016,
+          "mmd2_sd_across_splits": 0.0005584095357356667,
+          "mmd2_min": 0.04444971092533423,
+          "mmd2_max": 0.04569449158400041,
+          "coverage_1_2_mean_across_splits": 0.866,
+          "coverage_1_2_sd_across_splits": 0.006582805886043839,
+          "coverage_1_2_min": 0.858,
+          "coverage_1_2_max": 0.874,
+          "paired_mmd_delta_mean_across_splits": -0.0005965383645561447,
+          "paired_mmd_delta_min": -0.0006300885021467862,
+          "paired_mmd_delta_max": -0.0005594194262741658,
+          "paired_coverage_delta_mean_across_splits": 0.04618333333333334,
+          "paired_coverage_delta_min": 0.03730000000000001,
+          "paired_coverage_delta_max": 0.0503
+        },
+        "random_pool": {
+          "mmd2_mean_across_splits": 0.04549531901609616,
+          "mmd2_sd_across_splits": 0.0005747429199436745,
+          "mmd2_min": 0.045047818429312186,
+          "mmd2_max": 0.04632458008614719,
+          "coverage_1_2_mean_across_splits": 0.8198166666666666,
+          "coverage_1_2_sd_across_splits": 0.004192895225303111,
+          "coverage_1_2_min": 0.8147000000000001,
+          "coverage_1_2_max": 0.8248333333333332
+        },
+        "random_eligible": {
+          "mmd2_mean_across_splits": 0.04533984395629881,
+          "mmd2_sd_across_splits": 0.0005540523331494238,
+          "mmd2_min": 0.04489034561722501,
+          "mmd2_max": 0.04613363561654397,
+          "coverage_1_2_mean_across_splits": 0.8137416666666665,
+          "coverage_1_2_sd_across_splits": 0.0047267853769765444,
+          "coverage_1_2_min": 0.8071333333333333,
+          "coverage_1_2_max": 0.8175333333333331
+        },
+        "CRAG_only": {
+          "mmd2_mean_across_splits": 0.04885793309036571,
+          "mmd2_sd_across_splits": 0.0005763427113030491,
+          "mmd2_min": 0.048392189728442614,
+          "mmd2_max": 0.0496847229868248,
+          "coverage_1_2_mean_across_splits": 0.5437500000000001,
+          "coverage_1_2_sd_across_splits": 0.0033040379335998377,
+          "coverage_1_2_min": 0.539,
+          "coverage_1_2_max": 0.546
+        }
+      }
+    },
+    {
+      "budget": 200,
+      "methods": {
+        "combined_J": {
+          "mmd2_mean_across_splits": 0.04148209095974867,
+          "mmd2_sd_across_splits": 0.0005889463069350208,
+          "mmd2_min": 0.041008260997159374,
+          "mmd2_max": 0.04230821820522146,
+          "coverage_1_2_mean_across_splits": 0.913,
+          "coverage_1_2_sd_across_splits": 0.0035590260840104404,
+          "coverage_1_2_min": 0.91,
+          "coverage_1_2_max": 0.918,
+          "paired_mmd_delta_mean_across_splits": -0.000984070047962741,
+          "paired_mmd_delta_min": -0.0010660102461504987,
+          "paired_mmd_delta_max": -0.0008742136728505323,
+          "paired_coverage_delta_mean_across_splits": 0.02623333333333336,
+          "paired_coverage_delta_min": 0.020200000000000017,
+          "paired_coverage_delta_max": 0.03146666666666669
+        },
+        "mmd_only": {
+          "mmd2_mean_across_splits": 0.0400257400327268,
+          "mmd2_sd_across_splits": 0.0005383359777073426,
+          "mmd2_min": 0.0396043794518236,
+          "mmd2_max": 0.04080561600321553,
+          "coverage_1_2_mean_across_splits": 0.88225,
+          "coverage_1_2_sd_across_splits": 0.007135591542869221,
+          "coverage_1_2_min": 0.875,
+          "coverage_1_2_max": 0.892,
+          "paired_mmd_delta_mean_across_splits": -0.002440420974984612,
+          "paired_mmd_delta_min": -0.0024564706419784956,
+          "paired_mmd_delta_max": -0.002424284916232333,
+          "paired_coverage_delta_mean_across_splits": -0.0045166666666666706,
+          "paired_coverage_delta_min": -0.008466666666666674,
+          "paired_coverage_delta_max": 0.002200000000000002
+        },
+        "coverage_only": {
+          "mmd2_mean_across_splits": 0.04154904599541431,
+          "mmd2_sd_across_splits": 0.000570915073667866,
+          "mmd2_min": 0.04110467759476322,
+          "mmd2_max": 0.04235534018322229,
+          "coverage_1_2_mean_across_splits": 0.9135,
+          "coverage_1_2_sd_across_splits": 0.0066080758671996755,
+          "coverage_1_2_min": 0.906,
+          "coverage_1_2_max": 0.922,
+          "paired_mmd_delta_mean_across_splits": -0.0009171150122970965,
+          "paired_mmd_delta_min": -0.0009947213187375718,
+          "paired_mmd_delta_max": -0.0008212210332055548,
+          "paired_coverage_delta_mean_across_splits": 0.02673333333333336,
+          "paired_coverage_delta_min": 0.01873333333333335,
+          "paired_coverage_delta_max": 0.033533333333333366
+        },
+        "random_pool": {
+          "mmd2_mean_across_splits": 0.04246616100771142,
+          "mmd2_sd_across_splits": 0.0005464941145116063,
+          "mmd2_min": 0.042050448830036745,
+          "mmd2_max": 0.04326208664519402,
+          "coverage_1_2_mean_across_splits": 0.8867666666666667,
+          "coverage_1_2_sd_across_splits": 0.003639088204889026,
+          "coverage_1_2_min": 0.8815333333333334,
+          "coverage_1_2_max": 0.8897999999999999
+        },
+        "random_eligible": {
+          "mmd2_mean_across_splits": 0.042177606118299876,
+          "mmd2_sd_across_splits": 0.0005479263600424275,
+          "mmd2_min": 0.04172181892945779,
+          "mmd2_max": 0.042958595529950676,
+          "coverage_1_2_mean_across_splits": 0.8795916666666667,
+          "coverage_1_2_sd_across_splits": 0.002382245283885156,
+          "coverage_1_2_min": 0.8760333333333332,
+          "coverage_1_2_max": 0.8810333333333336
+        },
+        "CRAG_only": {
+          "mmd2_mean_across_splits": 0.04885793309036571,
+          "mmd2_sd_across_splits": 0.0005763427113030491,
+          "mmd2_min": 0.048392189728442614,
+          "mmd2_max": 0.0496847229868248,
+          "coverage_1_2_mean_across_splits": 0.5437500000000001,
+          "coverage_1_2_sd_across_splits": 0.0033040379335998377,
+          "coverage_1_2_min": 0.539,
+          "coverage_1_2_max": 0.546
+        }
+      }
+    },
+    {
+      "budget": 400,
+      "methods": {
+        "combined_J": {
+          "mmd2_mean_across_splits": 0.03589073245340618,
+          "mmd2_sd_across_splits": 0.00048440973110367385,
+          "mmd2_min": 0.035477225087430675,
+          "mmd2_max": 0.03657917268324218,
+          "coverage_1_2_mean_across_splits": 0.952,
+          "coverage_1_2_sd_across_splits": 0.003651483716701111,
+          "coverage_1_2_min": 0.948,
+          "coverage_1_2_max": 0.956,
+          "paired_mmd_delta_mean_across_splits": -0.001395710959332245,
+          "paired_mmd_delta_min": -0.0014340493709711429,
+          "paired_mmd_delta_max": -0.0013724898825373717,
+          "paired_coverage_delta_mean_across_splits": 0.013624999999999962,
+          "paired_coverage_delta_min": 0.009666666666666624,
+          "paired_coverage_delta_max": 0.019133333333333283
+        },
+        "mmd_only": {
+          "mmd2_mean_across_splits": 0.033930384245817846,
+          "mmd2_sd_across_splits": 0.0004948100272502785,
+          "mmd2_min": 0.033530422007432725,
+          "mmd2_max": 0.03464344358436,
+          "coverage_1_2_mean_across_splits": 0.931,
+          "coverage_1_2_sd_across_splits": 0.005354126134736342,
+          "coverage_1_2_min": 0.924,
+          "coverage_1_2_max": 0.937,
+          "paired_mmd_delta_mean_across_splits": -0.0033560591669205813,
+          "paired_mmd_delta_min": -0.0033697784698533202,
+          "paired_mmd_delta_max": -0.0033363120994853723,
+          "paired_coverage_delta_mean_across_splits": -0.007374999999999946,
+          "paired_coverage_delta_min": -0.010699999999999968,
+          "paired_coverage_delta_max": -0.004866666666666627
+        },
+        "coverage_only": {
+          "mmd2_mean_across_splits": 0.03609085591612071,
+          "mmd2_sd_across_splits": 0.0005062654469723648,
+          "mmd2_min": 0.03562668635149857,
+          "mmd2_max": 0.03679704809617246,
+          "coverage_1_2_mean_across_splits": 0.95175,
+          "coverage_1_2_sd_across_splits": 0.0033040379335998377,
+          "coverage_1_2_min": 0.948,
+          "coverage_1_2_max": 0.955,
+          "paired_mmd_delta_mean_across_splits": -0.0011955874966177152,
+          "paired_mmd_delta_min": -0.0012400477554195266,
+          "paired_mmd_delta_max": -0.0011460905119245097,
+          "paired_coverage_delta_mean_across_splits": 0.013374999999999962,
+          "paired_coverage_delta_min": 0.0043999999999999925,
+          "paired_coverage_delta_max": 0.020299999999999947
+        },
+        "random_pool": {
+          "mmd2_mean_across_splits": 0.03728644341273843,
+          "mmd2_sd_across_splits": 0.000506586522016077,
+          "mmd2_min": 0.036866734106918105,
+          "mmd2_max": 0.03801322205421332,
+          "coverage_1_2_mean_across_splits": 0.9383749999999998,
+          "coverage_1_2_sd_across_splits": 0.0037895934502951024,
+          "coverage_1_2_min": 0.9346999999999998,
+          "coverage_1_2_max": 0.9436000000000001
+        },
+        "random_eligible": {
+          "mmd2_mean_across_splits": 0.03679807349607343,
+          "mmd2_sd_across_splits": 0.0005025895941478054,
+          "mmd2_min": 0.03636679330166423,
+          "mmd2_max": 0.0375126101083548,
+          "coverage_1_2_mean_across_splits": 0.9311833333333335,
+          "coverage_1_2_sd_across_splits": 0.003200752226401614,
+          "coverage_1_2_min": 0.9276666666666668,
+          "coverage_1_2_max": 0.9345000000000001
+        },
+        "CRAG_only": {
+          "mmd2_mean_across_splits": 0.04885793309036571,
+          "mmd2_sd_across_splits": 0.0005763427113030491,
+          "mmd2_min": 0.048392189728442614,
+          "mmd2_max": 0.0496847229868248,
+          "coverage_1_2_mean_across_splits": 0.5437500000000001,
+          "coverage_1_2_sd_across_splits": 0.0033040379335998377,
+          "coverage_1_2_min": 0.539,
+          "coverage_1_2_max": 0.546
+        }
+      }
+    },
+    {
+      "budget": 800,
+      "methods": {
+        "combined_J": {
+          "mmd2_mean_across_splits": 0.027525605212500776,
+          "mmd2_sd_across_splits": 0.0004676281117291234,
+          "mmd2_min": 0.027152879022767862,
+          "mmd2_max": 0.028183778404033077,
+          "coverage_1_2_mean_across_splits": 0.9782500000000001,
+          "coverage_1_2_sd_across_splits": 0.004787135538781695,
+          "coverage_1_2_min": 0.972,
+          "coverage_1_2_max": 0.982,
+          "paired_mmd_delta_mean_across_splits": -0.0019007389503735872,
+          "paired_mmd_delta_min": -0.001954835656273997,
+          "paired_mmd_delta_max": -0.0018285772160572663,
+          "paired_coverage_delta_mean_across_splits": 0.006050000000000005,
+          "paired_coverage_delta_min": 0.0006000000000000005,
+          "paired_coverage_delta_max": 0.009433333333333342
+        },
+        "mmd_only": {
+          "mmd2_mean_across_splits": 0.026003845446963547,
+          "mmd2_sd_across_splits": 0.0004311278981688368,
+          "mmd2_min": 0.025634721713704955,
+          "mmd2_max": 0.02661693275917343,
+          "coverage_1_2_mean_across_splits": 0.971,
+          "coverage_1_2_sd_across_splits": 0.004690415759823433,
+          "coverage_1_2_min": 0.966,
+          "coverage_1_2_max": 0.977,
+          "paired_mmd_delta_mean_across_splits": -0.0034224987159108154,
+          "paired_mmd_delta_min": -0.0035143837213091372,
+          "paired_mmd_delta_max": -0.0033878415921366053,
+          "paired_coverage_delta_mean_across_splits": -0.001200000000000001,
+          "paired_coverage_delta_min": -0.002400000000000002,
+          "paired_coverage_delta_max": 0.0004666666666666671
+        },
+        "coverage_only": {
+          "mmd2_mean_across_splits": 0.02795804120565515,
+          "mmd2_sd_across_splits": 0.0004851726823798784,
+          "mmd2_min": 0.027505244002801743,
+          "mmd2_max": 0.02863359959946976,
+          "coverage_1_2_mean_across_splits": 0.978,
+          "coverage_1_2_sd_across_splits": 0.004760952285695238,
+          "coverage_1_2_min": 0.973,
+          "coverage_1_2_max": 0.983,
+          "paired_mmd_delta_mean_across_splits": -0.0014683029572192142,
+          "paired_mmd_delta_min": -0.001519639872679716,
+          "paired_mmd_delta_max": -0.0014118144039931132,
+          "paired_coverage_delta_mean_across_splits": 0.005800000000000006,
+          "paired_coverage_delta_min": 0.0016000000000000014,
+          "paired_coverage_delta_max": 0.008433333333333341
+        },
+        "random_pool": {
+          "mmd2_mean_across_splits": 0.029426344162874363,
+          "mmd2_sd_across_splits": 0.0004893049960133917,
+          "mmd2_min": 0.02902488387548146,
+          "mmd2_max": 0.030131316480482565,
+          "coverage_1_2_mean_across_splits": 0.9722,
+          "coverage_1_2_sd_across_splits": 0.0034040281149555767,
+          "coverage_1_2_min": 0.9682999999999998,
+          "coverage_1_2_max": 0.9765333333333334
+        },
+        "random_eligible": {
+          "mmd2_mean_across_splits": 0.028687065876959916,
+          "mmd2_sd_across_splits": 0.00045918534171240634,
+          "mmd2_min": 0.028300670867183526,
+          "mmd2_max": 0.029330883868274007,
+          "coverage_1_2_mean_across_splits": 0.9688916666666666,
+          "coverage_1_2_sd_across_splits": 0.002763837241281912,
+          "coverage_1_2_min": 0.9652666666666664,
+          "coverage_1_2_max": 0.9718333333333332
+        },
+        "CRAG_only": {
+          "mmd2_mean_across_splits": 0.04885793309036571,
+          "mmd2_sd_across_splits": 0.0005763427113030491,
+          "mmd2_min": 0.048392189728442614,
+          "mmd2_max": 0.0496847229868248,
+          "coverage_1_2_mean_across_splits": 0.5437500000000001,
+          "coverage_1_2_sd_across_splits": 0.0033040379335998377,
+          "coverage_1_2_min": 0.539,
+          "coverage_1_2_max": 0.546
+        }
+      }
+    }
+  ]
+}

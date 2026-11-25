@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "n_splits": 3,
+    "splits": [
+      43,
+      44,
+      45
+    ],
+    "budgets": [
+      100,
+      200,
+      400
+    ],
+    "pool_before_filter": 2711,
+    "pool_after_filter": 1593,
+    "suitability_share_of_pool": 0.59,
+    "caveat": "descriptive over 3 fixed splits from one reserve; not a population CI"
+  },
+  "methods": [
+    {
+      "budget": 100,
+      "method": "Combined J",
+      "cov_nofilter_mean": 0.8803,
+      "cov_nofilter_sd": 0.0101,
+      "mmd_nofilter_mean": 0.04488,
+      "mmd_nofilter_sd": 0.00069,
+      "cov_filtered_mean": 0.87,
+      "cov_filtered_sd": 0.0113,
+      "mmd_filtered_mean": 0.04507,
+      "mmd_filtered_sd": 0.00066
+    },
+    {
+      "budget": 100,
+      "method": "MMD-only",
+      "cov_nofilter_mean": 0.8543,
+      "cov_nofilter_sd": 0.0057,
+      "mmd_nofilter_mean": 0.04401,
+      "mmd_nofilter_sd": 0.00068,
+      "cov_filtered_mean": 0.8457,
+      "cov_filtered_sd": 0.0098,
+      "mmd_filtered_mean": 0.04432,
+      "mmd_filtered_sd": 0.00069
+    },
+    {
+      "budget": 100,
+      "method": "Coverage-only",
+      "cov_nofilter_mean": 0.8793,
+      "cov_nofilter_sd": 0.0076,
+      "mmd_nofilter_mean": 0.04489,
+      "mmd_nofilter_sd": 0.00069,
+      "cov_filtered_mean": 0.8693,
+      "cov_filtered_sd": 0.0123,
+      "mmd_filtered_mean": 0.04512,
+      "mmd_filtered_sd": 0.00066
+    },
+    {
+      "budget": 100,
+      "method": "K-center",
+      "cov_nofilter_mean": 0.842,
+      "cov_nofilter_sd": 0.0053,
+      "mmd_nofilter_mean": 0.04521,
+      "mmd_nofilter_sd": 0.00069,
+      "cov_filtered_mean": 0.8423,
+      "cov_filtered_sd": 0.0065,
+      "mmd_filtered_mean": 0.04536,
+      "mmd_filtered_sd": 0.00069
+    },
+    {
+      "budget": 100,
+      "method": "Normalized",
+      "cov_nofilter_mean": 0.884,
+      "cov_nofilter_sd": 0.0092,
+      "mmd_nofilter_mean": 0.04457,
+      "mmd_nofilter_sd": 0.00065,
+      "cov_filtered_mean": 0.877,
+      "cov_filtered_sd": 0.0078,
+      "mmd_filtered_mean": 0.04478,
+      "mmd_filtered_sd": 0.00069
+    },
+    {
+      "budget": 100,
+      "method": "Random gap pool",
+      "cov_nofilter_mean": 0.8333,
+      "cov_nofilter_sd": 0.0053,
+      "mmd_nofilter_mean": 0.04536,
+      "mmd_nofilter_sd": 0.00067,
+      "cov_filtered_mean": 0.816,
+      "cov_filtered_sd": 0.0083,
+      "mmd_filtered_mean": 0.04552,
+      "mmd_filtered_sd": 0.00069
+    },
+    {
+      "budget": 200,
+      "method": "Combined J",
+      "cov_nofilter_mean": 0.9223,
+      "cov_nofilter_sd": 0.0081,
+      "mmd_nofilter_mean": 0.04156,
+      "mmd_nofilter_sd": 0.00068,
+      "cov_filtered_mean": 0.9137,
+      "cov_filtered_sd": 0.0065,
+      "mmd_filtered_mean": 0.0419,
+      "mmd_filtered_sd": 0.00067
+    },
+    {
+      "budget": 200,
+      "method": "MMD-only",
+      "cov_nofilter_mean": 0.8947,
+      "cov_nofilter_sd": 0.0049,
+      "mmd_nofilter_mean": 0.04002,
+      "mmd_nofilter_sd": 0.00066,
+      "cov_filtered_mean": 0.8993,
+      "cov_filtered_sd": 0.0085,
+      "mmd_filtered_mean": 0.04061,
+      "mmd_filtered_sd": 0.00068
+    },
+    {
+      "budget": 200,
+      "method": "Coverage-only",
+      "cov_nofilter_mean": 0.9237,
+      "cov_nofilter_sd": 0.0087,
+      "mmd_nofilter_mean": 0.04161,
+      "mmd_nofilter_sd": 0.00065,
+      "cov_filtered_mean": 0.914,
+      "cov_filtered_sd": 0.0095,
+      "mmd_filtered_mean": 0.04195,
+      "mmd_filtered_sd": 0.00067
+    },
+    {
+      "budget": 200,
+      "method": "K-center",
+      "cov_nofilter_mean": 0.9043,
+      "cov_nofilter_sd": 0.0078,
+      "mmd_nofilter_mean": 0.04193,
+      "mmd_nofilter_sd": 0.00062,
+      "cov_filtered_mean": 0.8987,
+      "cov_filtered_sd": 0.0042,
+      "mmd_filtered_mean": 0.0421,
+      "mmd_filtered_sd": 0.00072
+    },
+    {
+      "budget": 200,
+      "method": "Normalized",
+      "cov_nofilter_mean": 0.9257,
+      "cov_nofilter_sd": 0.0057,
+      "mmd_nofilter_mean": 0.04087,
+      "mmd_nofilter_sd": 0.00065,
+      "cov_filtered_mean": 0.9193,
+      "cov_filtered_sd": 0.0101,
+      "mmd_filtered_mean": 0.04127,
+      "mmd_filtered_sd": 0.00066
+    },
+    {
+      "budget": 200,
+      "method": "Random gap pool",
+      "cov_nofilter_mean": 0.8944,
+      "cov_nofilter_sd": 0.0033,
+      "mmd_nofilter_mean": 0.0422,
+      "mmd_nofilter_sd": 0.00064,
+      "cov_filtered_mean": 0.8821,
+      "cov_filtered_sd": 0.0011,
+      "mmd_filtered_mean": 0.04247,
+      "mmd_filtered_sd": 0.00066
+    },
+    {
+      "budget": 400,
+      "method": "Combined J",
+      "cov_nofilter_mean": 0.9593,
+      "cov_nofilter_sd": 0.0032,
+      "mmd_nofilter_mean": 0.03605,
+      "mmd_nofilter_sd": 0.00053,
+      "cov_filtered_mean": 0.958,
+      "cov_filtered_sd": 0.0052,
+      "mmd_filtered_mean": 0.03656,
+      "mmd_filtered_sd": 0.00063
+    },
+    {
+      "budget": 400,
+      "method": "MMD-only",
+      "cov_nofilter_mean": 0.9393,
+      "cov_nofilter_sd": 0.0015,
+      "mmd_nofilter_mean": 0.03367,
+      "mmd_nofilter_sd": 0.00061,
+      "cov_filtered_mean": 0.9397,
+      "cov_filtered_sd": 0.0091,
+      "mmd_filtered_mean": 0.03469,
+      "mmd_filtered_sd": 0.00063
+    },
+    {
+      "budget": 400,
+      "method": "Coverage-only",
+      "cov_nofilter_mean": 0.957,
+      "cov_nofilter_sd": 0.0056,
+      "mmd_nofilter_mean": 0.0362,
+      "mmd_nofilter_sd": 0.00056,
+      "cov_filtered_mean": 0.9573,
+      "cov_filtered_sd": 0.0064,
+      "mmd_filtered_mean": 0.03671,
+      "mmd_filtered_sd": 0.0006
+    },
+    {
+      "budget": 400,
+      "method": "K-center",
+      "cov_nofilter_mean": 0.9517,
+      "cov_nofilter_sd": 0.011,
+      "mmd_nofilter_mean": 0.03655,
+      "mmd_nofilter_sd": 0.00078,
+      "cov_filtered_mean": 0.9387,
+      "cov_filtered_sd": 0.0067,
+      "mmd_filtered_mean": 0.0367,
+      "mmd_filtered_sd": 0.00061
+    },
+    {
+      "budget": 400,
+      "method": "Normalized",
+      "cov_nofilter_mean": 0.9547,
+      "cov_nofilter_sd": 0.0023,
+      "mmd_nofilter_mean": 0.03465,
+      "mmd_nofilter_sd": 0.00062,
+      "cov_filtered_mean": 0.955,
+      "cov_filtered_sd": 0.007,
+      "mmd_filtered_mean": 0.03538,
+      "mmd_filtered_sd": 0.00063
+    },
+    {
+      "budget": 400,
+      "method": "Random gap pool",
+      "cov_nofilter_mean": 0.9393,
+      "cov_nofilter_sd": 0.0043,
+      "mmd_nofilter_mean": 0.03676,
+      "mmd_nofilter_sd": 0.00061,
+      "cov_filtered_mean": 0.9348,
+      "cov_filtered_sd": 0.0007,
+      "mmd_filtered_mean": 0.0372,
+      "mmd_filtered_sd": 0.00059
+    }
+  ]
+}

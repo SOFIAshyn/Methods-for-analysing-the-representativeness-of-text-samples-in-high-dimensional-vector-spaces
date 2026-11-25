@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<title>Кластерний добір: зведення v2</title>
+<style>
+  /* Layout: single reading column, two Dumbbell/bar charts, data tables.
+     Palette: validated categorical series on warm-paper surface. */
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --grid: #e6e5e1;
+    --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #6250d6;
+    --display: "Space Grotesk", "Inter", sans-serif;
+    --body: "Inter", -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --grid: #33322f;
+      --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #9085e9;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --grid: #33322f;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #9085e9;
+  }
+  body { margin: 0; background: var(--surface); color: var(--ink);
+         font: 14px/1.55 var(--body);
+         padding-left: max(16px, env(safe-area-inset-left, 0px));
+         padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 0 56px; }
+  h1 { font-family: var(--display); font-size: 22px; font-weight: 700;
+       margin: 0 0 6px; text-wrap: balance; }
+  .sub { color: var(--ink-2); margin: 0 0 28px; font-size: 13px; max-width: 62ch; }
+  h2 { font-family: var(--display); font-size: 15.5px; font-weight: 700;
+       margin: 32px 0 8px; letter-spacing: .01em; }
+  .note { color: var(--ink-2); font-size: 12.5px; margin: 6px 0 0; max-width: 68ch; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0;
+          font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--grid); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--ink-2); font-weight: 600; border-bottom: 1px solid var(--ink-2); }
+  .best { font-weight: 700; }
+  svg { width: 100%; height: auto; display: block; }
+  .chart { border: 1px solid var(--grid); border-radius: 8px; padding: 14px 12px 8px; margin: 10px 0 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: 8px 0 0; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .axis { stroke: var(--ink-2); stroke-width: 1; }
+  .gridl { stroke: var(--grid); stroke-width: 1; }
+  text { fill: var(--ink-2); font-size: 11px; font-family: var(--body); }
+  .lbl { fill: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Кластерний добір доповнень: зведення v2</h1>
+<p class="sub">CRAG 2 706 + Chatbot Arena резерв; 3 поділи (43/44/45), бюджети 100 і 400; описові середні ± SD між поділами — не довірчі інтервали.</p>
+
+<h2>1. Покриття Cε(1.2) — основне порівняння, b=400</h2>
+<div class="chart" id="cov400"></div>
+<div class="legend" id="leg1"></div>
+<p class="note">Всі методи добору перевершують random на всіх поділах. Normalized (новий) — 0.955 при найкращому серед coverage-орієнтованих MMD².</p>
+
+<h2>2. Ціна фільтра RAG-придатності (Δ Cε(1.2))</h2>
+<div class="chart" id="filtercost"></div>
+<div class="legend" id="leg2"></div>
+<p class="note">Фільтр вилучає ~39% пулу (unsuitable за LLM-суддею). При b=400 ціна ≈ 0 для всіх методів; при b=100 оптимізовані методи втрачають 0.007–0.010, random — 0.017.</p>
+
+<h2>3. Числові таблиці</h2>
+<div id="tables"></div>
+
+<h2>4. Придатність відборів після фільтра (suitable+borderline)</h2>
+<div id="suit"></div>
+<p class="note">До фільтра відбори містили 21–33% suitable; після — 76–92% suitable+borderline. Суддя: LLM-триаж, не людська валідація.</p>
+</div>
+
+<script>
+const M = [
+  ["Normalized (новий)", "var(--s1)", 0.955, 0.002, 0.884, 0.009, 0.03465, 0.884, 0.877, 0.955],
+  ["Combined J", "var(--s2)", 0.959, 0.003, 0.880, 0.010, 0.03605, 0.880, 0.870, 0.958],
+  ["Coverage-only", "var(--s3)", 0.957, 0.006, 0.879, 0.008, 0.03620, 0.879, 0.869, 0.957],
+  ["K-center", "var(--s4)", 0.952, 0.011, 0.842, 0.005, 0.03655, 0.842, 0.842, 0.939],
+  ["MMD-only", "var(--s5)", 0.939, 0.002, 0.854, 0.006, 0.03367, 0.854, 0.846, 0.940],
+  ["Random gap pool", "var(--ink-2)", 0.939, 0.004, 0.833, 0.005, 0.03676, 0.833, 0.816, 0.935],
+];
+
+function barChart(el, data, labels, x0, x1, fmt, vIdx) {
+  const W = 840, rowH = 34, padL = 150, padR = 60, padT = 8, padB = 26;
+  const H = padT + data.length * rowH + padB;
+  const X = v => padL + (v - x0) / (x1 - x0) * (W - padL - padR);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${el}">`;
+  for (let g = x0; g <= x1; g += (x1 - x0) / 5) {
+    s += `<line class="gridl" x1="${X(g)}" y1="${padT}" x2="${X(g)}" y2="${H - padB}"/>`;
+    s += `<text x="${X(g)}" y="${H - padB + 14}" text-anchor="middle">${fmt(g)}</text>`;
+  }
+  data.forEach((d, i) => {
+    const y = padT + i * rowH + 8;
+    const w = Math.max(2, X(d[vIdx]) - X(x0));
+    s += `<rect x="${X(x0)}" y="${y}" width="${w}" height="14" rx="3" fill="${d[1]}"/>`;
+    s += `<text class="lbl" x="${padL - 8}" y="${y + 11}" text-anchor="end">${d[0]}</text>`;
+    s += `<text x="${X(d[vIdx]) + 6}" y="${y + 11}">${fmt(d[vIdx])}</text>`;
+  });
+  s += `<line class="axis" x1="${X(x0)}" y1="${padT}" x2="${X(x0)}" y2="${H - padB}"/>`;
+  document.getElementById(el).innerHTML = s + "</svg>";
+  const lg = document.getElementById(el === "cov400" ? "leg1" : "leg2");
+  lg.innerHTML = data.map(d => `<span><span class="sw" style="background:${d[1]}"></span>${d[0]}</span>`).join("");
+}
+
+barChart("cov400", M, null, 0.90, 0.97, v => v.toFixed(2), 2);
+
+const FC = M.map(d => ({name: d[0], color: d[1], b100: d[8] - d[7], b400: d[9] - d[6]}));
+(function () {
+  const W = 840, rowH = 40, padL = 150, padR = 60, padT = 8, padB = 30;
+  const H = padT + FC.length * rowH + padB;
+  const mid = padL + (W - padL - padR) / 2, scale = (W - padL - padR) / 2 / 0.02;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="filter cost">`;
+  for (let g = -0.02; g <= 0.02; g += 0.005) {
+    const x = mid + g * scale;
+    s += `<line class="gridl" x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}"/>`;
+    s += `<text x="${x}" y="${H - padB + 14}" text-anchor="middle">${g.toFixed(3)}</text>`;
+  }
+  s += `<line class="axis" x1="${mid}" y1="${padT}" x2="${mid}" y2="${H - padB}"/>`;
+  FC.forEach((d, i) => {
+    const yB = padT + i * rowH + 5, y4 = padT + i * rowH + 20;
+    const wB = d.b100 * scale, w4 = d.b400 * scale;
+    s += `<rect x="${Math.min(mid, mid + wB)}" y="${yB}" width="${Math.abs(wB)}" height="12" rx="3" fill="${d.color}" opacity="0.45"/>`;
+    s += `<rect x="${Math.min(mid, mid + w4)}" y="${y4}" width="${Math.max(Math.abs(w4),1)}" height="12" rx="3" fill="${d.color}"/>`;
+    s += `<text class="lbl" x="${padL - 8}" y="${y4 + 8}" text-anchor="end">${d.name}</text>`;
+  });
+  s += "</svg>";
+  document.getElementById("filtercost").innerHTML = s;
+  document.getElementById("leg2").innerHTML =
+    `<span><span class="sw" style="background:var(--ink-2);opacity:.45"></span>b=100</span>` +
+    `<span><span class="sw" style="background:var(--ink-2)"></span>b=400</span>`;
+})();
+
+(function () {
+  let h = '<table><tr><th>Метод</th><th>b</th><th>C@1.2 без</th><th>C@1.2 з фільтром</th><th>Δ</th></tr>';
+  M.forEach(d => {
+    const best = d[0].startsWith("Normalized") || d[0] === "MMD-only";
+    h += `<tr${best ? ' class="best"' : ""}><td>${d[0]}</td><td>400</td><td>${d[2].toFixed(3)}</td><td>${d[9].toFixed(3)}</td><td>${(d[9]-d[2] >= 0 ? "+" : "")}${(d[9]-d[2]).toFixed(3)}</td></tr>`;
+    h += `<tr><td></td><td>100</td><td>${d[4].toFixed(3)}</td><td>${d[8].toFixed(3)}</td><td>${(d[8]-d[4] >= 0 ? "+" : "")}${(d[8]-d[4]).toFixed(3)}</td></tr>`;
+  });
+  document.getElementById("tables").innerHTML = h + "</table>";
+
+  const SU = [["MMD-only", 0.917, 0.787], ["Normalized", 0.850, 0.800], ["Coverage-only", 0.827, 0.789],
+              ["Combined J", 0.820, 0.791], ["K-center", 0.810, 0.758]];
+  let sh = '<table><tr><th>Метод</th><th>b=100</th><th>b=400</th></tr>';
+  SU.forEach(r => sh += `<tr><td>${r[0]}</td><td>${(r[1]*100).toFixed(0)}%</td><td>${(r[2]*100).toFixed(0)}%</td></tr>`);
+  document.getElementById("suit").innerHTML = sh + "</table>";
+})();
+</script>
+</body>
+</html>

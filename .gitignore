@@ -1,16 +1,51 @@
+# Python environments and caches
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .ipynb_checkpoints/
 .DS_Store
+
+# Local configuration and secrets
 .env
-
-# Excluded paths
-data/
-src/eval/
-src/drift/annotation_ui/
-docs/drift_aware_gold_set_pipeline.md
-
-# Secrets
+.env.*
+!.env.example
 *api_key*
-*.env
+
+# Generated datasets and experiment outputs (keep directory documentation)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!data/README.md
+
+# Docs and API Secrets
+docs/*
+src/data_processing/generate_embeddings/open_ai_script.sh
+
+# Local IDE settings
+.idea/
+.vscode/
+
+# Heavy experiment outputs: reproducible from fixed seeds, kept out of git.
+# Small aggregates and summaries stay tracked (see exceptions below).
+report/*
+!report/README.md
+!report/figures/
+!report/figures/*.png
+report/figures/umap/
+report_archive/
+handoff_archive/
+*.zip
+
+# Summary artifacts carry the headline numbers (a few KB each).
+!report/augmentation_common_clusters_v2_summary/
+!report/augmentation_class_gap_split_summary_v1.md
+!report/augmentation_class_gap_split_summary_v2.json
+
+# Notebook outputs embed embeddings and are regenerated on run.
+notebooks/**/*.ipynb_output/
+
+# Build artifacts
+*.egg-info/

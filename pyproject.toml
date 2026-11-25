@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "text-sample-representativeness"
+version = "0.1.0"
+description = "Research methods for representativeness and drift analysis of text samples in vector spaces"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+processing = [
+    "anthropic>=0.30",
+    "datasets>=2.0",
+    "langdetect>=1.0.9",
+    "langchain-openai>=0.1",
+    "openai>=1.0",
+    "pandas>=2.0",
+]
+augmentation = [
+    "langdetect>=1.0.9",
+    "openai>=1.0",
+    "pandas>=2.0",
+]
+notebooks = [
+    "ipykernel>=6.0",
+    "jupyter>=1.0",
+    "matplotlib>=3.7",
+    "plotly>=5.0",
+    "umap-learn>=0.5",
+]
+annotation = ["streamlit>=1.30"]
+test = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
