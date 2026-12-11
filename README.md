@@ -1,142 +1,144 @@
-# Drift-Aware Gold-Set Adaptation for RAG Evaluation
+# Методи аналізу репрезентативності текстових вибірок у багатовимірних векторних просторах
 
-Master's thesis project (2026). Standard RAG evaluation relies on a static gold set of
-queries; when the production traffic distribution drifts away from the set the system
-was tuned on, metrics stop reflecting real performance. This repository implements a
-pipeline that **detects drift between a reference gold set and live query traces, then
-adapts (re-selects / augments) the gold set** so evaluation stays representative.
+Програмна реалізація магістерської роботи (ЛНУ імені Івана Франка, факультет прикладної
+математики та інформатики, кафедра інформаційних систем, 2026).
 
-## Repository layout
+Роботу присвячено оцінюванню **репрезентативності еталонної вибірки текстових запитів**,
+на якій перевіряють системи генерації з доповненим пошуком (ГДП, RAG). Якщо еталонна
+вибірка відрізняється від реального потоку запитів, метрики системи не відображають її
+справної якості. Запропоновано систему критеріїв, яка поєднує порівняння розподілів у
+лексичному та семантичному просторах з аналізом покриття користувацьких запитів,
+виявляє недостатньо представлені тематичні класи і кластери, а добір доповнень зведено
+до мінімізації комбінованої цільової функції за заданих квот груп — жадібним алгоритмом
+з інкрементним перерахунком.
 
-```
+Методику апробовано на наборі **CRAG** (Комплексний набір даних для оцінювання систем
+ГДП) та корпусі розмов платформи **Chatbot Arena**. Доповнення за кластерним критерієм
+з квотою 400 запитів підвищило частку покритих запитів контрольної вибірки з **54,5 % до
+95,9 %** (на рівні половини середнього квадрата відстані, МСР2 = 0,03367); подібного
+результату випадковий добір досягає лише за 1,5–2 тисячі доповнень. Перестановковий
+двовибірковий тест і змагальна валідація (AUC 0,986 проти 0,997 у початковому порівнянні)
+підтвердили статистичну значущість розбіжності розподілів і ефективність адаптації.
+
+## Структура репозиторію
+
+```text
 .
 ├── src/
-│   ├── data_processing/   # dataset download, preprocessing, embeddings
-│   │   ├── tracing_data_processing/   # Chatbot Arena tracing-data download
-│   │   ├── gold_set_processing/       # sampling, English filtering, subcategory splits
-│   │   └── generate_embeddings/       # TF-IDF and OpenAI embedding generation
-│   ├── drift/             # drift measurement and gold-set selection
+│   ├── data_processing/        # завантаження й підготовка даних, векторні представлення
+│   │   ├── tracing_data_processing/   # завантаження розмов Chatbot Arena
+│   │   ├── gold_set_processing/       # семплінг, фільтрація англомовних, поділ підкласів
+│   │   └── generate_embeddings/       # TF–IDF та OpenAI embedding-представлення
+│   ├── drift/                  # вимірювання зсуву та адаптація еталонної вибірки
 │   │   ├── measure_drift.py · mmd.py · coverage.py · find_gaps.py
-│   │   ├── adversarial_validation.py  # drift/leakage smoke checks
+│   │   ├── adversarial_validation.py  # змагальна валідація
 │   │   ├── sample_candidates.py · greedy_select.py · draft_gold.py
 │   │   └── judge_drafts.py · repair_drafts.py · build_reviewed_gold.py
-│   ├── augmentation/      # gold-set augmentation experiments
+│   ├── augmentation/           # експерименти з доповнення вибірки
 │   │   ├── common_clusters.py · gaps.py · selection.py
 │   │   ├── synthetic_gap_experiment.py · compare_index_fix.py
 │   │   └── summarize_splits.py · report.py
-│   ├── eval/              # RAG evaluation harness
-│   └── report/            # figure generation for reports/thesis
+│   ├── eval/                   # оцінювання ГДП-систем
+│   └── report/                 # побудова рисунків для звітів і роботи
 ├── notebooks/
-│   ├── analysis/          # drift report
-│   ├── exploration/       # CRAG / Chatbot Arena dataset investigation
-│   └── visualization/     # UMAP plots, embedding comparisons
-├── tests/                 # unit tests for drift & augmentation modules
-├── report/                # experiment summaries and figures (see report/README.md)
-├── docs/                  # pipeline docs, reviews, presentation
-├── data/                  # raw / interim / processed (not committed; see data/README.md)
-├── thesis/                # master's thesis sources, exports and notes (see thesis/README.md)
+│   ├── analysis/               # звіт про зсув розподілів
+│   ├── exploration/            # дослідження наборів CRAG і Chatbot Arena
+│   └── visualization/          # UMAP-візуалізації, порівняння представлень
+├── tests/                      # тести методів drift- та augmentation-модулів
+├── report/                     # підсумки експериментів і рисунки (report/README.md)
+├── docs/                       # опис конвеєра, огляди, презентація
+├── data/                       # raw / interim / processed — не зберігається в git (data/README.md)
+├── thesis/                     # джерела та матеріали магістерської роботи (thesis/README.md)
 ├── pyproject.toml
-└── requirements.txt
+└── README.md
 ```
 
-## Setup
+## Встановлення
 
-Python 3.10+.
+Python 3.10+. Створіть віртуальне середовище та встановіть проєкт:
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
-Copy `.env.example` to `.env` and fill in the API keys required for your stage.
-Never commit `.env` or API keys.
+Скопіюйте `.env.example` у `.env` і додайте лише ті ключі, які потрібні для вашого
+етапу (OpenAI для embedding-ів і ВММ-оцінювача, Anthropic для LLM-суддівства).
+`.env` і API-ключі не зберігаються в git.
 
-> `requirements.txt` may contain platform-specific pins; prefer `pip install -e ".[test]"` for a cross-platform dev setup.
+> `requirements.txt` — історичний експорт середовища з платформозалежними URL;
+> для кросплатформеного встановлення краще `pip install -e ".[test]"`.
 
-## Data
+## Дані
 
-Raw and generated/intermediate data are **not committed** — see
-[`data/README.md`](data/README.md) for provenance and expected layout
-(CRAG and Chatbot Arena JSON under `data/raw/`, embeddings and reports under
-`data/processed/`). Machine-specific paths are kept in
+Сирі та проміжні дані навмисно не зберігаються в git — див.
+[`data/README.md`](data/README.md): JSON-дампи CRAG і Chatbot Arena у `data/raw/`,
+embedding-и та згенеровані звіти у `data/processed/`. Машино-залежні шляхи зібрано в
 `src/data_processing/constants.py`.
 
-Every experiment report records: dataset/version, preprocessing, embedding model,
-parameters, seed, and date.
+З кожним експериментом фіксується походження результатів: набір даних і версія,
+передобробка, модель представлення, параметри методу, випадкове зерно й дата.
 
-## Usage
+## Використання
 
-**1. Tracing data**
-
-```bash
-python -m src.data_processing.tracing_data_processing.download_chatbot_arena_dataset
-```
-
-**2. Preprocess and build the gold set**
+Команди запускають з кореня репозиторію; кожен етап потребує результатів попереднього.
 
 ```bash
-python -m src.data_processing.gold_set_processing.sample_chatbot_arena
-python -m src.data_processing.gold_set_processing.filter_english_only
-python -m src.data_processing.gold_set_processing.split_open_subcategories
-python -m src.data_processing.gold_set_processing.predict_chatbot_arena_subclass
+# 1. Завантаження даних Chatbot Arena
+python src/data_processing/tracing_data_processing/download_chatbot_arena_dataset.py
+
+# 2. Підготовка вибірок
+python src/data_processing/gold_set_processing/sample_chatbot_arena.py
+python src/data_processing/gold_set_processing/filter_english_only.py
+python src/data_processing/gold_set_processing/split_open_subcategories.py
+python src/data_processing/gold_set_processing/predict_chatbot_arena_subclass.py
+
+# 3. Векторні представлення (OpenAI-embedding-и потребують ключа API)
+python src/data_processing/generate_embeddings/generate_tfidf_embeddings.py
+python src/data_processing/generate_embeddings/generate_open_ai_embeddings.py
+
+# 4. Аналіз зсуву та добір доповнень
+python src/drift/measure_drift.py
+python src/drift/find_gaps.py --k 60 --top 25
+python src/drift/sample_candidates.py --budget 500
+python src/drift/draft_gold.py --no-llm
+python src/drift/adversarial_validation.py
 ```
 
-**3. Generate embeddings** (OpenAI API or TF-IDF)
+Додаткові методи — `src/drift/mmd.py`, `coverage.py`, `greedy_select.py`,
+`compare_selection.py`; інтерфейс анотування — `src/drift/annotation_ui/`;
+оцінювання ГДП — `src/eval/`. Експерименти з доповнення запускатись командами з
+`report/README.md` (наприклад, `python -m src.augmentation.run`).
 
-```bash
-python -m src.data_processing.generate_embeddings.generate_open_ai_embeddings
-python -m src.data_processing.generate_embeddings.generate_tfidf_embeddings
-```
+## Ноутбуки та звіти
 
-**4. Drift measurement and gold-set adaptation**
+- [`notebooks/analysis/drift_report.ipynb`](notebooks/analysis/drift_report.ipynb) — звіт про зсув розподілів
+- [`notebooks/exploration/`](notebooks/exploration/) — дослідження CRAG і Chatbot Arena
+- [`notebooks/visualization/`](notebooks/visualization/) — UMAP та порівняння просторів
 
-```bash
-python -m src.drift.measure_drift
-python -m src.drift.find_gaps --k 60 --top 25
-python -m src.drift.sample_candidates --budget 500
-python -m src.drift.draft_gold --no-llm
-python -m src.drift.adversarial_validation
-```
+Підсумки експериментів — у [`report/README.md`](report/README.md); опис конвеєра та
+огляди — у [`docs/`](docs/).
 
-Supporting modules: `src/drift/mmd.py`, `coverage.py`, `greedy_select.py`,
-`compare_selection.py`. Annotation UI in `src/drift/annotation_ui/`;
-RAG evaluation in `src/eval/`.
-
-**5. Augmentation experiments**
-
-```bash
-python -m src.augmentation.run            # main experiment runner
-python -m src.augmentation.summarize_splits
-```
-
-## Analysis & notebooks
-
-- [`notebooks/analysis/drift_report.ipynb`](notebooks/analysis/drift_report.ipynb)
-- [`notebooks/exploration/`](notebooks/exploration/)
-- [`notebooks/visualization/`](notebooks/visualization/)
-
-Experiment summaries live in [`report/`](report/README.md); pipeline description and
-reviews in [`docs/`](docs/).
-
-## Tests
+## Тести
 
 ```bash
 python -m pytest tests/
 ```
 
-## Thesis
+## Як читати результати
 
-Thesis sources, exported PDFs/DOCX, build pipeline and working notes are organized
-under [`thesis/`](thesis/README.md).
+Високе значення AUC змагальної валідації означає, що класифікатор розрізняє вибірки —
+тобто еталонний набір зміщений відносно реального потоку запитів. Усі наведені числа —
+протоколозалежні діагностики, а не абсолютні твердження про якість: порівняння
+виконано з контролем витоку даних (див. `src/drift/adversarial_validation.py` та
+примітки в `report/`). Історичні значення: AUC 0,997 (CRAG проти Chatbot Arena),
+0,955 (розділення всередині CRAG), 0,986 — для набору з 434 адаптованих чернеток
+без exact-match витоку.
 
-## Interpreting results
+## Магістерська робота
 
-A high adversarial-validation AUC (e.g. historical 0.997 CRAG vs Chatbot traces;
-0.955 within-CRAG splits; 0.986 for the 434-query post-hoc set) indicates the two
-query populations are distinguishable — i.e. the gold set is drifting from production
-traffic. Treat drift metrics, uncertainty estimates and adapted-gold-set results as
-**protocol-specific diagnostics**, not absolute quality claims; all comparisons use a
-leakage-controlled protocol (see `src/drift/adversarial_validation.py` and the
-experiment notes in `report/`).
+Повний текст, презентація, список правок і нотатки збирання — в
+[`thesis/`](thesis/README.md). Джерела роботи зберігаються локально й до git
+не включаються.
