@@ -12,8 +12,11 @@
 до мінімізації комбінованої цільової функції за заданих квот груп — жадібним алгоритмом
 з інкрементним перерахунком.
 
-Методику апробовано на наборі **CRAG** (Комплексний набір даних для оцінювання систем
-ГДП) та корпусі розмов платформи **Chatbot Arena**. Доповнення за кластерним критерієм
+Методику апробовано на наборі [**CRAG**](https://huggingface.co/datasets/Quivr/CRAG) —
+Комплексному наборі даних для оцінювання систем ГДП ([Quivr/CRAG](https://huggingface.co/datasets/Quivr/CRAG))
+та корпусі розмов платформи [**Chatbot Arena**](https://huggingface.co/datasets/lmsys/chatbot_arena_conversations)
+([lmsys/chatbot_arena_conversations](https://huggingface.co/datasets/lmsys/chatbot_arena_conversations)).
+Доповнення за кластерним критерієм
 з квотою 400 запитів підвищило частку покритих запитів контрольної вибірки з **54,5 % до
 95,9 %** (на рівні половини середнього квадрата відстані, МСР2 = 0,03367); подібного
 результату випадковий добір досягає лише за 1,5–2 тисячі доповнень. Перестановковий
@@ -74,7 +77,8 @@ python -m pip install -e .
 ## Дані
 
 Сирі та проміжні дані навмисно не зберігаються в git — див.
-[`data/README.md`](data/README.md): JSON-дампи CRAG і Chatbot Arena у `data/raw/`,
+[`data/README.md`](data/README.md): JSON-дампи [CRAG](https://huggingface.co/datasets/Quivr/CRAG)
+та [Chatbot Arena](https://huggingface.co/datasets/lmsys/chatbot_arena_conversations) у `data/raw/`,
 embedding-и та згенеровані звіти у `data/processed/`. Машино-залежні шляхи зібрано в
 `src/data_processing/constants.py`.
 
