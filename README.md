@@ -143,6 +143,7 @@ python -m pytest tests/
 
 ## Магістерська робота
 
-Повний текст роботи: `Petryshyn-mahistr.pdf`. Джерела тексту (LaTeX, DOCX),
+Повний текст роботи: [`thesis/exports/Petryshyn-mahistr.pdf`](thesis/exports/Petryshyn-mahistr.pdf).
+Джерела тексту (LaTeX, DOCX),
 презентація, список правок і нотатки збирання зберігаються локально в `thesis/`
 й до git не включаються.
