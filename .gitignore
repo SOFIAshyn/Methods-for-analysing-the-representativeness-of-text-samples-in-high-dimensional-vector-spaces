@@ -49,3 +49,7 @@ notebooks/**/*.ipynb_output/
 
 # Build artifacts
 *.egg-info/
+
+# Thesis sources and personal academic documents — kept local, not published
+# (repo is public; flip this off to track thesis/latex sources)
+thesis/
