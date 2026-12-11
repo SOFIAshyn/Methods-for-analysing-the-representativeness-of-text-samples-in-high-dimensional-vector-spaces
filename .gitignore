@@ -52,4 +52,7 @@ notebooks/**/*.ipynb_output/
 
 # Thesis sources and personal academic documents — kept local, not published
 # (repo is public; flip this off to track thesis/latex sources)
-thesis/
+thesis/*
+!thesis/exports/
+thesis/exports/*
+!thesis/exports/Petryshyn-mahistr.pdf
